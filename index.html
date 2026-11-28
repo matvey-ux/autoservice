@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<title>&#1040;&#1074;&#1090;&#1086;&#1057;&#1077;&#1088;&#1074;&#1080;&#1089; &#171;&#1052;&#1086;&#1090;&#1086;&#1088;&#187;</title>
+<style>
+  :root {
+    --primary: #e63946;
+    --primary-dark: #c1121f;
+    --light: #f1f1f1;
+    --gray: #a0a0a0;
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--light);
+    line-height: 1.6;
+    background: linear-gradient(180deg, #0a0a0a 0%, #140808 25%, #2a0a0e 50%, #1a0608 75%, #0a0a0a 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10,10,10,.92);
+    border-bottom: 1px solid rgba(230,57,70,.2);
+    z-index: 100;
+    transition: background 0.3s ease;
+  }
+  header.scrolled { background: rgba(10,10,10,1); }
+  
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+  .logo {
+    font-size: 1.5rem; font-weight: 900; color: #fff; letter-spacing: 1.5px; text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(255,255,255,.1);
+  }
+  .logo span { color: var(--primary); text-shadow: 0 0 20px rgba(230,57,70,.6); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--light); text-decoration: none; font-weight: 500; font-size: .95rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-phone { font-weight: 700; color: var(--primary); text-decoration: none; white-space: nowrap; }
+
+  /* ===== КНОПКИ ===== */
+  .btn {
+    display: inline-block; padding: 14px 32px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1rem;
+    border: none; cursor: pointer; text-transform: uppercase; letter-spacing: .5px;
+    box-shadow: 0 4px 15px rgba(230,57,70,.3);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    will-change: transform, box-shadow;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(230,57,70,.6); }
+  .btn-outline { background: transparent; color: #fff; border: 2px solid var(--primary); box-shadow: none; }
+  .btn-outline:hover { background: var(--primary); box-shadow: 0 4px 15px rgba(230,57,70,.4); }
+
+  /* ===== HERO (ТЕКСТОВЫЙ БЛОК БЕЗ ФОТО) ===== */
+  .hero {
+    padding: 220px 0 120px; /* Увеличили верхний отступ, чтобы текст был по центру */
+    min-height: 85vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; /* Центрируем контент */
+    text-align: center;      /* Текст по центру */
+    position: relative;
+    /* Красивое красное свечение на фоне */
+    background: radial-gradient(circle at 50% 30%, rgba(230,57,70,.15) 0%, transparent 60%);
+  }
+  
+  .hero-content {
+    max-width: 900px;
+    position: relative; 
+    z-index: 2;
+  }
+
+  .hero h1 { 
+    font-size: clamp(2.5rem, 6vw, 5rem); /* Огромный размер заголовка */
+    font-weight: 900; 
+    line-height: 1.1; 
+    margin-bottom: 25px; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Эффект свечения */
+    text-shadow: 0 0 30px rgba(255,255,255,.1);
+  }
+  .hero h1 span { 
+    color: var(--primary); 
+    text-shadow: 0 0 40px rgba(230,57,70,.7); /* Сильное красное свечение */
+  }
+  
+  .hero-quote { 
+    font-size: clamp(1.1rem, 2vw, 1.4rem); 
+    color: #ccc; 
+    margin-bottom: 40px; 
+    font-style: italic;
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+  }
+
+  .hero-btns { 
+    display: flex; 
+    gap: 20px; 
+    justify-content: center; /* Кнопки по центру */
+    flex-wrap: wrap; 
+  }
+
+  /* Анимация появления для заголовка и цитаты */
+  .hero-anim {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: slideUpFade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .hero-anim.delay-1 { animation-delay: 0.3s; }
+  .hero-anim.delay-2 { animation-delay: 0.6s; }
+
+  @keyframes slideUpFade {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== СЕКЦИИ ===== */
+  section { padding: 90px 0; position: relative; }
+  .section-head { text-align: center; margin-bottom: 55px; }
+  .section-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 900; margin-bottom: 12px; }
+  .section-head h2 span { color: var(--primary); text-shadow: 0 0 20px rgba(230,57,70,.4); }
+  .section-head p { color: var(--gray); font-size: 1.1rem; max-width: 550px; margin: 0 auto; }
+
+  /* ===== УСЛУГИ ===== */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+  .service-card {
+    background: linear-gradient(145deg, rgba(26,26,26,.95), rgba(20,8,8,.95));
+    padding: 30px 26px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.05);
+    transition: transform 0.3s ease-out, border-color 0.3s ease-out, box-shadow 0.3s ease-out;
+    display: flex; flex-direction: column; will-change: transform;
+  }
+  .service-card:hover {
+    transform: translateY(-8px); border-color: rgba(230,57,70,.4); box-shadow: 0 15px 35px rgba(230,57,70,.15);
+  }
+  .service-icon { font-size: 2.4rem; margin-bottom: 16px; filter: drop-shadow(0 0 10px rgba(230,57,70,.4)); }
+  .service-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: #fff; }
+  .service-card p { color: var(--gray); font-size: .95rem; margin-bottom: 20px; flex-grow: 1; }
+  
+  .service-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.08); }
+  .service-price { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+  
+  .btn-sm {
+    padding: 8px 16px; font-size: 0.85rem; border-radius: 6px; text-transform: none;
+    background: transparent; color: var(--primary); border: 1px solid var(--primary); box-shadow: none;
+    transition: all 0.2s ease;
+  }
+  .btn-sm:hover { background: var(--primary); color: #fff; transform: translateY(0); box-shadow: 0 4px 10px rgba(230,57,70,.3); }
+
+  /* ===== О НАС ===== */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+  .about-img { width: 100%; border-radius: var(--radius); aspect-ratio: 1; object-fit: cover; border: 2px solid rgba(230,57,70,.2); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  .about h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 900; margin-bottom: 20px; }
+  .about h2 span { color: var(--primary); }
+  .about p { color: #ccc; margin-bottom: 16px; font-size: 1.05rem; }
+  .about-stats { display: flex; gap: 40px; margin-top: 30px; flex-wrap: wrap; }
+  .stat-num { font-size: 2rem; font-weight: 900; color: var(--primary); text-shadow: 0 0 20px rgba(230,57,70,.4); }
+  .stat-label { color: var(--gray); font-size: .9rem; }
+
+  /* ===== ПРЕИМУЩЕСТВА ===== */
+  .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .adv-card {
+    background: linear-gradient(145deg, rgba(26,26,26,.95), rgba(20,8,8,.95));
+    padding: 28px 24px; border-radius: var(--radius); border-left: 3px solid var(--primary);
+    transition: transform 0.3s ease-out; will-change: transform;
+  }
+  .adv-card:hover { transform: translateX(6px); }
+  .adv-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #fff; }
+  .adv-card p { color: var(--gray); font-size: .95rem; }
+  .adv-icon { font-size: 1.8rem; margin-bottom: 12px; filter: drop-shadow(0 0 8px rgba(230,57,70,.4)); }
+
+  /* ===== ОТЗЫВЫ ===== */
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+  .review-card {
+    background: linear-gradient(145deg, rgba(26,26,26,.95), rgba(20,8,8,.95));
+    padding: 28px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.05);
+  }
+  .review-stars { color: #fbbf24; font-size: 1.1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .review-text { font-size: 1rem; margin-bottom: 18px; font-style: italic; color: var(--light); }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;
+    box-shadow: 0 0 15px rgba(230,57,70,.3);
+  }
+  .review-name { font-weight: 700; font-size: .95rem; color: #fff; }
+  .review-city { color: var(--gray); font-size: .85rem; }
+
+  /* ===== CTA ===== */
+  .cta {
+    background: linear-gradient(rgba(193,18,31,.9), rgba(10,10,10,.95)), 
+                url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=70') center/cover;
+    text-align: center; padding: 110px 0; position: relative;
+  }
+  .cta h2 { font-size: clamp(1.8rem, 4vw, 2.9rem); font-weight: 900; margin-bottom: 16px; }
+  .cta p { font-size: 1.15rem; opacity: .92; margin-bottom: 32px; max-width: 550px; margin-left: auto; margin-right: auto; }
+  .cta-form { max-width: 540px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cta-form input { flex: 1; min-width: 200px; padding: 15px 20px; border-radius: 8px; border: 2px solid transparent; font-size: 1rem; outline: none; transition: border-color .2s; }
+  .cta-form input:focus { border-color: var(--primary); }
+  .cta-form .btn { background: #0a0a0a; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .cta-form .btn:hover { background: #000; box-shadow: 0 6px 25px rgba(0,0,0,.7); }
+  .cta-note { margin-top: 16px; font-size: .85rem; opacity: .85; }
+
+  /* ===== FOOTER ===== */
+  footer { background: #050505; color: #888; padding: 40px 0 30px; text-align: center; border-top: 1px solid rgba(230,57,70,.2); }
+  footer a { color: #ccc; text-decoration: none; transition: color .2s; }
+  footer a:hover { color: var(--primary); }
+  .footer-contacts { margin-bottom: 16px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+
+  /* ===== АНИМАЦИИ ПРИ СКРОЛЛЕ ===== */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal.delay-1 { transition-delay: .1s; }
+  .reveal.delay-2 { transition-delay: .2s; }
+  .reveal.delay-3 { transition-delay: .3s; }
+  .reveal.delay-4 { transition-delay: .4s; }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-img { max-width: 480px; margin: 0 auto; }
+    .nav-links, .nav-phone { display: none; }
+    .hero { padding: 160px 0 80px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <div class="logo">&#1040;&#1074;&#1090;&#1086;&#1057;&#1077;&#1088;&#1074;&#1080;&#1089; <span>&#1052;&#1086;&#1090;&#1086;&#1088;</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">&#1059;&#1089;&#1083;&#1091;&#1075;&#1080;</a></li>
+      <li><a href="#advantages">&#1055;&#1088;&#1077;&#1080;&#1084;&#1091;&#1097;&#1077;&#1089;&#1090;&#1074;&#1072;</a></li>
+      <li><a href="#reviews">&#1054;&#1090;&#1079;&#1099;&#1074;&#1099;</a></li>
+      <li><a href="#contact">&#1050;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1099;</a></li>
+    </ul>
+    <a href="tel:+375291234567" class="nav-phone">+375 (29) 123-45-67</a>
+  </div>
+</header>
+
+<!-- ОБНОВЛЕННЫЙ БЛОК HERO (ШАПКА) -->
+<section class="hero">
+  <div class="container hero-content">
+    <!-- Название сервиса с анимацией выезда -->
+    <h1 class="hero-anim">&#1040;&#1074;&#1090;&#1086;&#1057;&#1077;&#1088;&#1074;&#1080;&#1089; <span>&#1052;&#1086;&#1090;&#1086;&#1088;</span></h1>
+    
+    <!-- Красивая цитата с задержкой анимации -->
+    <p class="hero-quote hero-anim delay-1">&#171;&#1042;&#1072;&#1096; &#1072;&#1074;&#1090;&#1086;&#1084;&#1086;&#1073;&#1080;&#1083;&#1100; &#1079;&#1072;&#1089;&#1083;&#1091;&#1078;&#1080;&#1074;&#1072;&#1077;&#1090; &#1085;&#1072; &#1083;&#1091;&#1095;&#1096;&#1077;&#1075;&#1086;. &#1052;&#1099; &#1074;&#1086;&#1079;&#1074;&#1088;&#1072;&#1097;&#1072;&#1077;&#1084; &#1077;&#1084;&#1091; &#1089;&#1080;&#1083;&#1091; &#1080; &#1085;&#1072;&#1076;&#1077;&#1078;&#1085;&#1086;&#1089;&#1090;&#1100; &#1082;&#1072;&#1078;&#1076;&#1099;&#1081; &#1076;&#1077;&#1085;&#1100;.&#187;</p>
+    
+    <!-- Кнопки с задержкой -->
+    <div class="hero-btns hero-anim delay-2">
+      <a href="#contact" class="btn">&#1047;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;&#1089;&#1103; &#1085;&#1072; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090;</a>
+      <a href="#services" class="btn btn-outline">&#1059;&#1089;&#1083;&#1091;&#1075;&#1080; &#1080; &#1094;&#1077;&#1085;&#1099;</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>&#1053;&#1072;&#1096;&#1080; <span>&#1091;&#1089;&#1083;&#1091;&#1075;&#1080;</span></h2>
+      <p>&#1055;&#1088;&#1086;&#1092;&#1077;&#1089;&#1089;&#1080;&#1086;&#1085;&#1072;&#1083;&#1100;&#1085;&#1099;&#1081; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090; &#1083;&#1102;&#1073;&#1086;&#1081; &#1089;&#1083;&#1086;&#1078;&#1085;&#1086;&#1089;&#1090;&#1080; &#8212; &#1086;&#1090; &#1079;&#1072;&#1084;&#1077;&#1085;&#1099; &#1084;&#1072;&#1089;&#1083;&#1072; &#1076;&#1086; &#1082;&#1072;&#1087;&#1080;&#1090;&#1072;&#1083;&#1100;&#1085;&#1086;&#1075;&#1086; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090;&#1072; &#1076;&#1074;&#1080;&#1075;&#1072;&#1090;&#1077;&#1083;&#1103;</p>
+    </div>
+    <div class="services-grid">
+      
+      <div class="service-card reveal delay-1">
+        <div class="service-icon">&#128295;</div>
+        <h3>&#1050;&#1086;&#1084;&#1087;&#1100;&#1102;&#1090;&#1077;&#1088;&#1085;&#1072;&#1103; &#1076;&#1080;&#1072;&#1075;&#1085;&#1086;&#1089;&#1090;&#1080;&#1082;&#1072;</h3>
+        <p>&#1055;&#1086;&#1083;&#1085;&#1072;&#1103; &#1076;&#1080;&#1072;&#1075;&#1085;&#1086;&#1089;&#1090;&#1080;&#1082;&#1072; &#1074;&#1089;&#1077;&#1093; &#1089;&#1080;&#1089;&#1090;&#1077;&#1084; &#1072;&#1074;&#1090;&#1086;&#1084;&#1086;&#1073;&#1080;&#1083;&#1103; &#1085;&#1072; &#1089;&#1086;&#1074;&#1088;&#1077;&#1084;&#1077;&#1085;&#1085;&#1086;&#1084; &#1086;&#1073;&#1086;&#1088;&#1091;&#1076;&#1086;&#1074;&#1072;&#1085;&#1080;&#1080;.</p>
+        <div class="service-bottom">
+          <div class="service-price">&#1086;&#1090; 40 BYN</div>
+          <a href="#contact" class="btn btn-sm">&#1047;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;&#1089;&#1103;</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-icon">&#128738;&#65039;</div>
+        <h3>&#1047;&#1072;&#1084;&#1077;&#1085;&#1072; &#1084;&#1072;&#1089;&#1083;&#1072; &#1080; &#1058;&#1054;</h3>
+        <p>&#1055;&#1083;&#1072;&#1085;&#1086;&#1074;&#1086;&#1077; &#1090;&#1077;&#1093;&#1086;&#1073;&#1089;&#1083;&#1091;&#1078;&#1080;&#1074;&#1072;&#1085;&#1080;&#1077; &#1089; &#1079;&#1072;&#1084;&#1077;&#1085;&#1086;&#1081; &#1084;&#1072;&#1089;&#1083;&#1072;, &#1092;&#1080;&#1083;&#1100;&#1090;&#1088;&#1086;&#1074; &#1080; &#1088;&#1072;&#1089;&#1093;&#1086;&#1076;&#1085;&#1080;&#1082;&#1086;&#1074;.</p>
+        <div class="service-bottom">
+          <div class="service-price">&#1086;&#1090; 60 BYN</div>
+          <a href="#contact" class="btn btn-sm">&#1047;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;&#1089;&#1103;</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-icon">&#9881;&#65039;</div>
+        <h3>&#1056;&#1077;&#1084;&#1086;&#1085;&#1090; &#1076;&#1074;&#1080;&#1075;&#1072;&#1090;&#1077;&#1083;&#1103;</h3>
+        <p>&#1050;&#1072;&#1087;&#1080;&#1090;&#1072;&#1083;&#1100;&#1085;&#1099;&#1081; &#1080; &#1090;&#1077;&#1082;&#1091;&#1097;&#1080;&#1081; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090; &#1076;&#1074;&#1080;&#1075;&#1072;&#1090;&#1077;&#1083;&#1103; &#1083;&#1102;&#1073;&#1086;&#1081; &#1089;&#1083;&#1086;&#1078;&#1085;&#1086;&#1089;&#1090;&#1080;.</p>
+        <div class="service-bottom">
+          <div class="service-price">&#1086;&#1090; 250 BYN</div>
+          <a href="#contact" class="btn btn-sm">&#1047;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;&#1089;&#1103;</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-1">
+        <div class="service-icon">&#128663;</div>
+        <h3>&#1050;&#1091;&#1079;&#1086;&#1074;&#1085;&#1086;&#1081; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090;</h3>
+        <p>&#1042;&#1086;&#1089;&#1089;&#1090;&#1072;&#1085;&#1086;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077; &#1082;&#1091;&#1079;&#1086;&#1074;&#1072; &#1087;&#1086;&#1089;&#1083;&#1077; &#1044;&#1058;&#1055;, &#1087;&#1086;&#1082;&#1088;&#1072;&#1089;&#1082;&#1072;, &#1087;&#1086;&#1083;&#1080;&#1088;&#1086;&#1074;&#1082;&#1072;.</p>
+        <div class="service-bottom">
+          <div class="service-price">&#1086;&#1090; 150 BYN</div>
+          <a href="#contact" class="btn btn-sm">&#1047;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;&#1089;&#1103;</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="service-icon">&#128734;</div>
+        <h3>&#1064;&#1080;&#1085;&#1086;&#1084;&#1086;&#1085;&#1090;&#1072;&#1078;</h3>
+        <p>&#1057;&#1077;&#1079;&#1086;&#1085;&#1085;&#1072;&#1103; &#1089;&#1084;&#1077;&#1085;&#1072; &#1096;&#1080;&#1085;, &#1073;&#1072;&#1083;&#1072;&#1085;&#1089;&#1080;&#1088;&#1086;&#1074;&#1082;&#1072;, &#1088;&#1077;&#1084;&#1086;&#1085;&#1090; &#1087;&#1088;&#1086;&#1082;&#1086;&#1083;&#1086;&#1074;.</p>
+        <div class="service-bottom">
+          <div class="service-price">&#1086;&#1090; 30 BYN</div>
+          <a href="#contact" class="btn btn-sm">&#1047;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;&#1089;&#1103;</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal delay-3">
+        <div class="service-icon">&#128267;</div>
+        <h3>&#1069;&#1083;&#1077;&#1082;&#1090;&#1088;&#1080;&#1082;&#1072;</h3>
+        <p>&#1056;&#1077;&#1084;&#1086;&#1085;&#1090; &#1101;&#1083;&#1077;&#1082;&#1090;&#1088;&#1080;&#1082;&#1080;, &#1079;&#1072;&#1084;&#1077;&#1085;&#1072; &#1072;&#1082;&#1082;&#1091;&#1084;&#1091;&#1083;&#1103;&#1090;&#1086;&#1088;&#1086;&#1074;, &#1091;&#1089;&#1090;&#1072;&#1085;&#1086;&#1074;&#1082;&#1072; &#1089;&#1080;&#1075;&#1085;&#1072;&#1083;&#1080;&#1079;&#1072;&#1094;&#1080;&#1081;.</p>
+        <div class="service-bottom">
+          <div class="service-price">&#1086;&#1090; 50 BYN</div>
+          <a href="#contact" class="btn btn-sm">&#1047;&#1072;&#1087;&#1080;&#1089;&#1072;&#1090;&#1100;&#1089;&#1103;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <img class="about-img reveal" src="https://images.unsplash.com/photo-1580983218765-f663bec07b37?w=800&q=60" alt="About" loading="lazy">
+    <div>
+      <h2 class="reveal">&#1055;&#1086;&#1095;&#1077;&#1084;&#1091; &#1074;&#1099;&#1073;&#1080;&#1088;&#1072;&#1102;&#1090; <span>&#1085;&#1072;&#1089;</span></h2>
+      <p class="reveal delay-1">&#1041;&#1086;&#1083;&#1077;&#1077; 10 &#1083;&#1077;&#1090; &#1084;&#1099; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090;&#1080;&#1088;&#1091;&#1077;&#1084; &#1072;&#1074;&#1090;&#1086;&#1084;&#1086;&#1073;&#1080;&#1083;&#1080; &#1074; &#1052;&#1080;&#1085;&#1089;&#1082;&#1077;. &#1047;&#1072; &#1101;&#1090;&#1086; &#1074;&#1088;&#1077;&#1084;&#1103; &#1095;&#1077;&#1088;&#1077;&#1079; &#1085;&#1072;&#1096; &#1089;&#1077;&#1088;&#1074;&#1080;&#1089; &#1087;&#1088;&#1086;&#1096;&#1083;&#1086; &#1073;&#1086;&#1083;&#1077;&#1077; 5000 &#1084;&#1072;&#1096;&#1080;&#1085; &#8212; &#1086;&#1090; &#1073;&#1102;&#1076;&#1078;&#1077;&#1090;&#1085;&#1099;&#1093; &#1089;&#1077;&#1076;&#1072;&#1085;&#1086;&#1074; &#1076;&#1086; &#1087;&#1088;&#1077;&#1084;&#1080;&#1072;&#1083;&#1100;&#1085;&#1099;&#1093; &#1074;&#1085;&#1077;&#1076;&#1086;&#1088;&#1086;&#1078;&#1085;&#1080;&#1082;&#1086;&#1074;.</p>
+      <p class="reveal delay-2">&#1052;&#1099; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1077;&#1084; &#1090;&#1086;&#1083;&#1100;&#1082;&#1086; &#1089; &#1086;&#1088;&#1080;&#1075;&#1080;&#1085;&#1072;&#1083;&#1100;&#1085;&#1099;&#1084;&#1080; &#1079;&#1072;&#1087;&#1095;&#1072;&#1089;&#1090;&#1103;&#1084;&#1080; &#1080; &#1076;&#1072;&#1105;&#1084; &#1087;&#1080;&#1089;&#1100;&#1084;&#1077;&#1085;&#1085;&#1091;&#1102; &#1075;&#1072;&#1088;&#1072;&#1085;&#1090;&#1080;&#1102; &#1085;&#1072; &#1074;&#1089;&#1077; &#1074;&#1080;&#1076;&#1099; &#1088;&#1072;&#1073;&#1086;&#1090;. &#1053;&#1080;&#1082;&#1072;&#1082;&#1080;&#1093; &#1089;&#1082;&#1088;&#1099;&#1090;&#1099;&#1093; &#1076;&#1086;&#1087;&#1083;&#1072;&#1090; &#8212; &#1094;&#1077;&#1085;&#1072; &#1086;&#1079;&#1074;&#1091;&#1095;&#1080;&#1074;&#1072;&#1077;&#1090;&#1089;&#1103; &#1076;&#1086; &#1085;&#1072;&#1095;&#1072;&#1083;&#1072; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090;&#1072;.</p>
+      <div class="about-stats reveal delay-3">
+        <div><div class="stat-num">10+</div><div class="stat-label">&#1083;&#1077;&#1090; &#1085;&#1072; &#1088;&#1099;&#1085;&#1082;&#1077;</div></div>
+        <div><div class="stat-num">5000+</div><div class="stat-label">&#1076;&#1086;&#1074;&#1086;&#1083;&#1100;&#1085;&#1099;&#1093; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1086;&#1074;</div></div>
+        <div><div class="stat-num">4.9</div><div class="stat-label">&#1089;&#1088;&#1077;&#1076;&#1085;&#1080;&#1081; &#1088;&#1077;&#1081;&#1090;&#1080;&#1085;&#1075;</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="advantages">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>&#1053;&#1072;&#1096;&#1080; <span>&#1087;&#1088;&#1077;&#1080;&#1084;&#1091;&#1097;&#1077;&#1089;&#1090;&#1074;&#1072;</span></h2>
+      <p>&#1055;&#1086;&#1095;&#1077;&#1084;&#1091; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1099; &#1074;&#1086;&#1079;&#1074;&#1088;&#1072;&#1097;&#1072;&#1102;&#1090;&#1089;&#1103; &#1082; &#1085;&#1072;&#1084; &#1089;&#1085;&#1086;&#1074;&#1072; &#1080; &#1089;&#1085;&#1086;&#1074;&#1072;</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card reveal delay-1">
+        <div class="adv-icon">&#9989;</div>
+        <h3>&#1043;&#1072;&#1088;&#1072;&#1085;&#1090;&#1080;&#1103; &#1082;&#1072;&#1095;&#1077;&#1089;&#1090;&#1074;&#1072;</h3>
+        <p>&#1055;&#1080;&#1089;&#1100;&#1084;&#1077;&#1085;&#1085;&#1072;&#1103; &#1075;&#1072;&#1088;&#1072;&#1085;&#1090;&#1080;&#1103; &#1076;&#1086; 2 &#1083;&#1077;&#1090; &#1085;&#1072; &#1074;&#1089;&#1077; &#1074;&#1080;&#1076;&#1099; &#1088;&#1072;&#1073;&#1086;&#1090; &#1080; &#1079;&#1072;&#1087;&#1095;&#1072;&#1089;&#1090;&#1080;.</p>
+      </div>
+      <div class="adv-card reveal delay-2">
+        <div class="adv-icon">&#9889;</div>
+        <h3>&#1041;&#1099;&#1089;&#1090;&#1088;&#1099;&#1081; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090;</h3>
+        <p>&#1041;&#1086;&#1083;&#1100;&#1096;&#1080;&#1085;&#1089;&#1090;&#1074;&#1086; &#1088;&#1072;&#1073;&#1086;&#1090; &#1074;&#1099;&#1087;&#1086;&#1083;&#1085;&#1103;&#1077;&#1084; &#1074; &#1076;&#1077;&#1085;&#1100; &#1086;&#1073;&#1088;&#1072;&#1097;&#1077;&#1085;&#1080;&#1103;.</p>
+      </div>
+      <div class="adv-card reveal delay-3">
+        <div class="adv-icon">&#128176;</div>
+        <h3>&#1063;&#1077;&#1089;&#1090;&#1085;&#1099;&#1077; &#1094;&#1077;&#1085;&#1099;</h3>
+        <p>&#1060;&#1080;&#1082;&#1089;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1072;&#1103; &#1089;&#1090;&#1086;&#1080;&#1084;&#1086;&#1089;&#1090;&#1100; &#8212; &#1086;&#1079;&#1074;&#1091;&#1095;&#1080;&#1074;&#1072;&#1077;&#1084; &#1076;&#1086; &#1085;&#1072;&#1095;&#1072;&#1083;&#1072; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090;&#1072;.</p>
+      </div>
+      <div class="adv-card reveal delay-4">
+        <div class="adv-icon">&#128297;</div>
+        <h3>&#1054;&#1088;&#1080;&#1075;&#1080;&#1085;&#1072;&#1083;&#1100;&#1085;&#1099;&#1077; &#1079;&#1072;&#1087;&#1095;&#1072;&#1089;&#1090;&#1080;</h3>
+        <p>&#1056;&#1072;&#1073;&#1086;&#1090;&#1072;&#1077;&#1084; &#1090;&#1086;&#1083;&#1100;&#1082;&#1086; &#1089; &#1087;&#1088;&#1086;&#1074;&#1077;&#1088;&#1077;&#1085;&#1085;&#1099;&#1084;&#1080; &#1087;&#1086;&#1089;&#1090;&#1072;&#1074;&#1097;&#1080;&#1082;&#1072;&#1084;&#1080;.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>&#1054;&#1090;&#1079;&#1099;&#1074;&#1099; <span>&#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1086;&#1074;</span></h2>
+      <p>&#1056;&#1077;&#1072;&#1083;&#1100;&#1085;&#1099;&#1077; &#1086;&#1090;&#1079;&#1099;&#1074;&#1099; &#1090;&#1077;&#1093;, &#1082;&#1090;&#1086; &#1091;&#1078;&#1077; &#1076;&#1086;&#1074;&#1077;&#1088;&#1080;&#1083; &#1085;&#1072;&#1084; &#1089;&#1074;&#1086;&#1081; &#1072;&#1074;&#1090;&#1086;&#1084;&#1086;&#1073;&#1080;&#1083;&#1100;</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal delay-1">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&#171;&#1054;&#1090;&#1083;&#1080;&#1095;&#1085;&#1099;&#1081; &#1089;&#1077;&#1088;&#1074;&#1080;&#1089;! &#1044;&#1080;&#1072;&#1075;&#1085;&#1086;&#1089;&#1090;&#1080;&#1082;&#1091; &#1089;&#1076;&#1077;&#1083;&#1072;&#1083;&#1080; &#1073;&#1099;&#1089;&#1090;&#1088;&#1086;, &#1087;&#1088;&#1086;&#1073;&#1083;&#1077;&#1084;&#1091; &#1085;&#1072;&#1096;&#1083;&#1080; &#1079;&#1072; 20 &#1084;&#1080;&#1085;&#1091;&#1090;. &#1062;&#1077;&#1085;&#1099; &#1072;&#1076;&#1077;&#1082;&#1074;&#1072;&#1090;&#1085;&#1099;&#1077;, &#1088;&#1077;&#1082;&#1086;&#1084;&#1077;&#1085;&#1076;&#1091;&#1102;.&#187;</p>
+        <div class="review-author">
+          <div class="review-avatar">&#1044;</div>
+          <div><div class="review-name">&#1044;&#1084;&#1080;&#1090;&#1088;&#1080;&#1081;</div><div class="review-city">&#1052;&#1080;&#1085;&#1089;&#1082; &#183; Audi A4</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal delay-2">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&#171;&#1044;&#1086;&#1083;&#1075;&#1086; &#1080;&#1089;&#1082;&#1072;&#1083;&#1072; &#1085;&#1086;&#1088;&#1084;&#1072;&#1083;&#1100;&#1085;&#1099;&#1081; &#1089;&#1077;&#1088;&#1074;&#1080;&#1089;, &#1079;&#1076;&#1077;&#1089;&#1100; &#1085;&#1072;&#1082;&#1086;&#1085;&#1077;&#1094;-&#1090;&#1086; &#1085;&#1077; &#1088;&#1072;&#1079;&#1074;&#1086;&#1076;&#1103;&#1090; &#1085;&#1072; &#1083;&#1080;&#1096;&#1085;&#1080;&#1077; &#1088;&#1072;&#1073;&#1086;&#1090;&#1099;. &#1042;&#1089;&#1105; &#1095;&#1077;&#1089;&#1090;&#1085;&#1086; &#1080; &#1087;&#1086; &#1076;&#1077;&#1083;&#1091;.&#187;</p>
+        <div class="review-author">
+          <div class="review-avatar">&#1054;</div>
+          <div><div class="review-name">&#1054;&#1083;&#1100;&#1075;&#1072;</div><div class="review-city">&#1052;&#1080;&#1085;&#1089;&#1082; &#183; VW Polo</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal delay-3">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">&#171;&#1050;&#1091;&#1079;&#1086;&#1074;&#1085;&#1086;&#1081; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090; &#1087;&#1086;&#1089;&#1083;&#1077; &#1044;&#1058;&#1055; &#1089;&#1076;&#1077;&#1083;&#1072;&#1083;&#1080; &#1079;&#1072; 3 &#1076;&#1085;&#1103;. &#1052;&#1072;&#1096;&#1080;&#1085;&#1072; &#1082;&#1072;&#1082; &#1085;&#1086;&#1074;&#1072;&#1103;, &#1076;&#1072;&#1078;&#1077; &#1085;&#1077; &#1074;&#1077;&#1088;&#1080;&#1090;&#1089;&#1103;. &#1057;&#1087;&#1072;&#1089;&#1080;&#1073;&#1086; &#1084;&#1072;&#1089;&#1090;&#1077;&#1088;&#1072;&#1084;!&#187;</p>
+        <div class="review-author">
+          <div class="review-avatar">&#1057;</div>
+          <div><div class="review-name">&#1057;&#1077;&#1088;&#1075;&#1077;&#1081;</div><div class="review-city">&#1041;&#1072;&#1088;&#1072;&#1085;&#1086;&#1074;&#1080;&#1095;&#1080; &#183; BMW X5</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container">
+    <h2 class="reveal">&#1047;&#1072;&#1087;&#1080;&#1096;&#1080;&#1090;&#1077;&#1089;&#1100; &#1085;&#1072; &#1088;&#1077;&#1084;&#1086;&#1085;&#1090; &#1087;&#1088;&#1103;&#1084;&#1086; &#1089;&#1077;&#1081;&#1095;&#1072;&#1089;</h2>
+    <p class="reveal delay-1">&#1054;&#1089;&#1090;&#1072;&#1074;&#1100;&#1090;&#1077; &#1085;&#1086;&#1084;&#1077;&#1088; &#1090;&#1077;&#1083;&#1077;&#1092;&#1086;&#1085;&#1072; &#8212; &#1087;&#1077;&#1088;&#1077;&#1079;&#1074;&#1086;&#1085;&#1080;&#1084; &#1074; &#1090;&#1077;&#1095;&#1077;&#1085;&#1080;&#1077; 15 &#1084;&#1080;&#1085;&#1091;&#1090;, &#1087;&#1086;&#1076;&#1073;&#1077;&#1088;&#1105;&#1084; &#1074;&#1088;&#1077;&#1084;&#1103; &#1080; &#1086;&#1079;&#1074;&#1091;&#1095;&#1080;&#1084; &#1089;&#1090;&#1086;&#1080;&#1084;&#1086;&#1089;&#1090;&#1100;.</p>
+    <form class="cta-form reveal delay-2" onsubmit="handleSubmit(event)">
+      <input type="tel" id="phone" placeholder="+375 (__) ___-__-__" required>
+      <button type="submit" class="btn">&#1046;&#1076;&#1091; &#1079;&#1074;&#1086;&#1085;&#1082;&#1072;</button>
+    </form>
+    <div class="cta-note reveal delay-3">&#1053;&#1072;&#1078;&#1080;&#1084;&#1072;&#1103; &#1082;&#1085;&#1086;&#1087;&#1082;&#1091;, &#1074;&#1099; &#1089;&#1086;&#1075;&#1083;&#1072;&#1096;&#1072;&#1077;&#1090;&#1077;&#1089;&#1100; &#1089; &#1087;&#1086;&#1083;&#1080;&#1090;&#1080;&#1082;&#1086;&#1081; &#1082;&#1086;&#1085;&#1092;&#1080;&#1076;&#1077;&#1085;&#1094;&#1080;&#1072;&#1083;&#1100;&#1085;&#1086;&#1089;&#1090;&#1080;</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-contacts">
+      <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+      <a href="mailto:info@autoservice.by">info@autoservice.by</a>
+      <span>&#1075;. &#1052;&#1080;&#1085;&#1089;&#1082;, &#1091;&#1083;. &#1040;&#1074;&#1090;&#1086;&#1079;&#1072;&#1074;&#1086;&#1076;&#1089;&#1082;&#1072;&#1103;, 12</span>
+    </div>
+    <p>&#169; 2026 &#1040;&#1074;&#1090;&#1086;&#1057;&#1077;&#1088;&#1074;&#1080;&#1089; &#171;&#1052;&#1086;&#1090;&#1086;&#1088;&#187;. &#1042;&#1089;&#1077; &#1087;&#1088;&#1072;&#1074;&#1072; &#1079;&#1072;&#1097;&#1080;&#1097;&#1077;&#1085;&#1099;.</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  
+  revealEls.forEach(el => observer.observe(el));
+
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const phone = document.getElementById('phone').value.trim();
+    if (!phone) return;
+    alert('Спасибо! Перезвоним: ' + phone);
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
